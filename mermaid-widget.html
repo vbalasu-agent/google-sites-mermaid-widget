@@ -1,0 +1,69 @@
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css">
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+<style>
+  body {
+    margin: 0;
+    padding: 20px;
+    background: #fff;
+    color: #111827;
+  }
+
+  .wrap {
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  #diagram {
+    min-height: 180px;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    padding: 16px;
+    margin-bottom: 16px;
+    background: #f9fafb;
+    overflow: auto;
+  }
+
+  textarea {
+    width: 100%;
+    min-height: 180px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  }
+
+  button {
+    width: auto;
+  }
+
+  .hint {
+    color: #4b5563;
+    margin-bottom: 8px;
+  }
+</style>
+<div class="wrap">
+  <h2>Mermaid Diagram Renderer</h2>
+  <div id="diagram" aria-live="polite">Press Render diagram to draw the Mermaid code below.</div>
+  <p class="hint">Mermaid code</p>
+  <textarea id="mermaid-code">graph TD
+  A[Open page] --> B[Edit Mermaid code]
+  B --> C[Press Render diagram]
+  C --> D[Diagram appears above the code]</textarea>
+  <button id="render-btn" type="button">Render diagram</button>
+</div>
+<script>
+  mermaid.initialize({ startOnLoad: false, theme: 'default', securityLevel: 'loose' });
+
+  async function renderDiagram() {
+    const diagram = document.getElementById('diagram');
+    const code = document.getElementById('mermaid-code').value;
+    const id = 'mermaid-' + Date.now();
+    diagram.textContent = 'Rendering...';
+
+    try {
+      const result = await mermaid.render(id, code);
+      diagram.innerHTML = result.svg;
+    } catch (error) {
+      diagram.textContent = 'Mermaid error: ' + error.message;
+    }
+  }
+
+  document.getElementById('render-btn').addEventListener('click', renderDiagram);
+</script>
